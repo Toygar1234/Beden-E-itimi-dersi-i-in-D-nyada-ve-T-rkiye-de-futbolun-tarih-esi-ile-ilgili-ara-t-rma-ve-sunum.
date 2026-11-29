@@ -18,6 +18,7 @@ FTT.TEAM = {
     { name: 'Ahmet', role: 'Türkiye’de futbolun tarihi', topic: 'turkiye' },
     { name: 'Nurten', role: 'Kulüplerin tarihi', topic: 'kulupler' },
     { name: 'Zeynep', role: 'Kupaların tarihi', topic: 'kupalar' },
-    { name: 'Oğuz', role: 'Efsaneler ve ekipmanın evrimi', topic: 'efsaneler' }
+    { name: 'Oğuz', role: 'Efsaneler ve ekipmanın evrimi', topic: 'efsaneler' },
+    { name: 'Ela', role: 'Simülasyonlar, kaynakça ve genel özet', topic: 'simulasyon' }
   ]
 };

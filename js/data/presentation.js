@@ -21,8 +21,10 @@ FTT.PRESENT = {
     { kind: 'live', who: 4, min: 2, view: 'kupalar', title: 'Canlı: Kupaların tarihi', hint: 'Kupaları 3B olarak döndürün. Jules Rimet’nin kaybolan hikâyesini ve Galatasaray’ın UEFA Kupası’nı anlatın.' },
     { kind: 'live', who: 5, min: 2, view: 'efsaneler', title: 'Canlı: Efsaneler ve ekipman', hint: 'Bir dünya ve bir Türkiye efsanesi seçin; sonra topun ve kramponun evrim şeridini gösterin.' },
     { kind: 'live', who: 5, min: 3, view: 'muze', title: 'Canlı: 3B Futbol Müzesi', hint: 'Salonlar arasında gezinin. Bir vitrine dokunun; nesneyi döndürüp yakınlaştırın ve “Malzemeler” ile deri, metal, kumaş farkını gösterin.' },
+    { kind: 'live', who: 6, min: 3, view: 'simulasyon', arg: 'off', title: 'Canlı: Simülasyonlar', hint: 'Ofsayt Laboratuvarı’nda dönemi değiştirerek aynı pozisyonun kararını karşılaştırın; sonra Penaltı Atışı’nda sınıftan birine vuruş yaptırın.' },
     { kind: 'live', who: 0, min: 2, view: 'kronoloji', title: 'Canlı: Etkileşimli kronoloji', hint: 'Dünya ve Türkiye çizelgeleri arasında geçiş yapın; dönem filtrelerini kullanın.' },
     { kind: 'live', who: 0, min: 4, view: 'yarisma', title: 'Canlı: Sınıfla bilgi yarışması', hint: 'Sınıfı iki takıma ayırın ve “Sınıf modu”nu açın. Dünya ve Türkiye turlarından birini seçin.' },
+    { kind: 'live', who: 6, min: 2, view: 'kaynakca', title: 'Canlı: Kaynakça ve genel özet', hint: '“Kaynaklar arasında farklılıklar” kartlarından ikisini gösterin, kaynak gruplarını tanıtın ve sunumu kısaca özetleyin.' },
     { kind: 'slide', who: 0, min: 1, scene: 'library', eyebrow: 'Kapanış', title: 'Teşekkürler', sub: 'Kaynakça ve araştırma arşivi sitenin “Kaynakça” bölümündedir.', team: true, end: true }
   ]
 };
