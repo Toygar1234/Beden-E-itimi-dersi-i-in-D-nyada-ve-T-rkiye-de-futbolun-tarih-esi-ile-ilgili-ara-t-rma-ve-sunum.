@@ -1,0 +1,64 @@
+/* ==========================================================================
+   3B FUTBOL MÜZESİ — salonlar ve vitrinler
+   Bütün modeller kodla üretilmiş TEMSİLİ modellerdir; gerçek bir müze
+   objesinin taraması değildir. Ölçüler gerçek boyutlara göre ayarlanmıştır.
+   Malzeme anahtarları: deri · kaucuk · ahsap · metal · kumas · cim · plastik · tas · sentetik
+   ========================================================================== */
+window.FTT = window.FTT || {};
+FTT.MUSEUM = {
+  materials: {
+    deri: { label: 'Deri', color: '#8a5a32' },
+    kaucuk: { label: 'Kauçuk', color: '#3b302a' },
+    ahsap: { label: 'Ahşap', color: '#9b6b3c' },
+    metal: { label: 'Metal', color: '#b9b2a1' },
+    altin: { label: 'Altın / pirinç', color: '#d2a640' },
+    kumas: { label: 'Kumaş', color: '#6f7fa8' },
+    cim: { label: 'Çim', color: '#5d7a3a' },
+    sentetik: { label: 'Sentetik', color: '#e6e1d6' },
+    tas: { label: 'Taş', color: '#3a6a8a' },
+    zar: { label: 'Doğal zar', color: '#d9c7a0' }
+  },
+  rooms: [
+    { id: 'A', name: 'Antik Oyunlar Salonu', era: 'MÖ 1600 – MS 1600', rect: [-15, -9, -5, 0], floor: 'tas', accent: '#8a3b22' },
+    { id: 'B', name: 'Kuralların Doğuşu', era: '1848 – 1900', rect: [-5, -9, 5, 0], floor: 'ahsap', accent: '#1b2a4a' },
+    { id: 'C', name: 'Dünya Kupaları Çağı', era: '1930 – 1990', rect: [5, -9, 15, 0], floor: 'ahsap', accent: '#c39a43' },
+    { id: 'D', name: 'Modern Futbol', era: '1990 – 2026', rect: [0, 0, 15, 9], floor: 'mermer', accent: '#c0531d' },
+    { id: 'E', name: 'Türkiye Salonu', era: '1875 – 2026', rect: [-15, 0, 0, 9], floor: 'mermer', accent: '#a6192e' }
+  ],
+  items: [
+    /* A — Antik oyunlar */
+    { id: 'mesoball', room: 'A', model: 'mesoBall', name: 'Mezoamerika kauçuk topu', date: 'MÖ 1600’lerden itibaren', size: 'Ø yaklaşık 20 cm · birkaç kilogram', mats: ['kaucuk'], desc: 'Mezoamerika’da doğal kauçuktan yapılan katı ve ağır toplar kullanıldı. Oyuncular topu çoğunlukla kalçalarıyla vururdu. Avrupalılar kauçuğu ilk kez bu oyunlarda gördü.', fact: 'Kauçuk, Avrupa’da 19. yüzyılda vulkanizasyon yöntemi bulununca top yapımında yaygınlaştı.' },
+    { id: 'cujuball', room: 'A', model: 'cujuBall', name: 'Cuju topu', date: 'Antik Çin', size: 'Ø yaklaşık 22 cm', mats: ['deri'], desc: 'Cuju topları deri parçaların birbirine dikilmesiyle yapılırdı. Önceleri içi tüy ve kılla doldurulurdu; sonraki dönemlerde şişirilmiş toplar da kullanıldı.', fact: 'Song Hanedanı döneminde (960–1279) cuju oynayan kulüpler ve kurallar bulunuyordu.' },
+    { id: 'kemari', room: 'A', model: 'kemariBall', name: 'Kemari topu', date: 'Japonya, 7. yüzyıldan itibaren', size: 'Ø yaklaşık 22 cm', mats: ['deri'], desc: 'Kemari topu iki parça geyik derisinden yapılır, ortasından at derisi bir şeritle birleştirilirdi. Hafif ve beyaz bir topa sahipti.', fact: 'Kemari’de amaç rakibi yenmek değil, topu birlikte havada tutmaktır.' },
+    { id: 'bladder', room: 'A', model: 'bladderBall', name: 'Domuz mesanesi topu', date: 'Orta Çağ Avrupası', size: 'Düzensiz, yaklaşık 25–30 cm', mats: ['zar', 'kumas'], desc: 'Şişirilmiş domuz mesanesi ağzından bağlanarak top yapılırdı. Bazen dayanıklı olsun diye üstü deriyle kaplanırdı. Şekli yuvarlak değil, yumurtamsıydı.', fact: 'Orta Çağ’daki halk futbolunda yüzlerce kişi aynı topun peşinden koşabiliyordu.' },
+    /* B — Kuralların doğuşu */
+    { id: 'ball1870', room: 'B', model: 'ball1870', name: 'Bağcıklı deri top', date: '1870’ler', size: 'Çevre 68–71 cm (1872 kuralı)', mats: ['deri', 'kaucuk'], desc: 'Deri dilimlerin içinde kauçuk bir iç lastik bulunurdu. Top şişirildikten sonra açıklık bağcıkla kapatılırdı. 1872’de FA topun boyutunu kurala bağladı.', fact: 'Bağcık bölümüne kafa vurmak oldukça acı vericiydi.' },
+    { id: 'boot1890', room: 'B', model: 'boot1890', name: 'Yüksek bilekli deri krampon', date: '1890’lar', size: 'Uzunluk yaklaşık 29 cm · yaklaşık 500 g', mats: ['deri', 'metal'], desc: 'İlk futbol ayakkabıları sert deri iş botlarına benziyordu. Burun kısmı sertleştirilir, bilek korunurdu. 1891’den sonra tabana deri çivi ve şeritler takılmasına izin verildi.', fact: 'Islanan deri botlar çok daha ağır hâle gelirdi.' },
+    { id: 'shin1874', room: 'B', model: 'shin1874', name: 'Widdowson tekmeliği', date: '1874', size: 'Yükseklik yaklaşık 25 cm', mats: ['deri', 'kumas'], desc: 'Nottingham Forest oyuncusu Sam Weller Widdowson, kriket tekmeliklerini kısaltıp çoraplarının üstüne bağlayarak ilk futbol tekmeliğini kullandı.', fact: 'Tekmelik ancak 1990’da zorunlu hâle geldi.' },
+    { id: 'whistle', room: 'B', model: 'whistle', name: 'Hakem düdüğü (Thunderer tipi)', date: '1880’ler', size: 'Uzunluk yaklaşık 5 cm', mats: ['metal'], desc: 'Hakemler önceleri mendil sallayarak veya bağırarak karar bildiriyordu. Düdük, uzaktan duyulabildiği için kısa sürede vazgeçilmez oldu.', fact: 'Düdüğün bir futbol maçında ilk kez 1878’de kullanıldığı anlatılır.' },
+    { id: 'goal1875', room: 'B', model: 'goalFrame', name: 'Ahşap kale ve üst direk (maket 1:20)', date: '1875 – 1891', size: 'Gerçeği 7,32 m × 2,44 m', mats: ['ahsap', 'kumas'], desc: 'Kalenin üstü önce bir şeritle belirleniyordu. 1875’te sert üst direk kullanılabilir oldu, 1882’de zorunlu hâle geldi. Kale fileleri 1891’de oyuna girdi.', fact: 'Kalenin genişliği (8 yard = 7,32 m) 1863’ten beri değişmedi.' },
+    { id: 'jersey1880', room: 'B', model: 'jersey1880', name: 'Yün forma, bağcıklı yaka', date: '1880’ler', size: 'Yetişkin bedeni', mats: ['kumas'], desc: 'Kalın yünden örülen formalar sıcak tutuyordu ama terledikçe ve yağmurda ıslandıkça çok ağırlaşıyordu. Yaka çoğu zaman bağcıkla kapanırdı.', fact: 'Takımları ayırt etmek için bazen formalar yerine kep ve kuşak renkleri kullanılırdı.' },
+    /* C — Dünya Kupaları çağı */
+    { id: 'ball1930', room: 'C', model: 'ball1930', name: '1930 tipi on iki panelli top', date: '1930', size: 'Ø yaklaşık 22 cm · ıslanınca daha ağır', mats: ['deri', 'kaucuk'], desc: '1930 Dünya Kupası finalinde iki takım da kendi topunda ısrar etti: ilk yarı Arjantin’in, ikinci yarı Uruguay’ın topuyla oynandı. Uruguay maçı 4–2 kazandı.', fact: 'Bu model, dönemin bağcıklı deri toplarını temsil eder.' },
+    { id: 'rimet', room: 'C', model: 'rimetTrophy', name: 'Jules Rimet Kupası', date: '1930 – 1970', size: 'Yükseklik yaklaşık 35 cm', mats: ['altin', 'tas'], desc: 'Kanatlı zafer tanrıçası Nike’nin sekizgen bir kâseyi taşıdığı kupa, altın kaplama gümüşten yapılmıştı. Kaidesi mavi lapis lazuli taşındandı.', fact: 'Kupa 1983’te Rio de Janeiro’da çalındı ve bir daha bulunamadı.' },
+    { id: 'boot1954', room: 'C', model: 'boot1954', name: 'Vidalı çivili krampon', date: '1954', size: 'Uzunluk yaklaşık 28 cm', mats: ['deri', 'kaucuk', 'metal'], desc: 'Daha alçak bilekli ve hafif kramponlarda çiviler vidayla takılıp sökülebiliyordu. Böylece çamurlu zeminde daha uzun çiviler kullanılabiliyordu.', fact: '1954 Dünya Kupası finali yağmurlu bir havada oynandı; çivi değiştirebilmek avantaj sağladı.' },
+    { id: 'telstar', room: 'C', model: 'telstar', name: '32 panelli siyah-beyaz top', date: '1970', size: 'Ø 22 cm', mats: ['deri'], desc: '12 beşgen ve 20 altıgen panelden oluşan siyah-beyaz top, siyah-beyaz televizyonlarda kolay görülebilmesi için tasarlandı. Bu desen yıllarca futbol topunun simgesi oldu.', fact: 'Bu geometrik şekle “kesik ikosahedron” denir.' },
+    { id: 'cards', room: 'C', model: 'cards', name: 'Sarı ve kırmızı kart', date: '1970', size: 'Yaklaşık 7 × 10 cm', mats: ['sentetik'], desc: 'İngiliz hakem Ken Aston, trafik ışıklarından esinlenerek renkli kart fikrini geliştirdi. Kartlar ilk kez 1970 Dünya Kupası’nda kullanıldı.', fact: 'Kartlar dil farkı olan oyuncuların hakem kararlarını anlamasını kolaylaştırdı.' },
+    { id: 'glove1970', room: 'C', model: 'glove1970', name: 'Pamuklu kaleci eldiveni', date: '1970’ler', size: 'Yetişkin bedeni', mats: ['kumas', 'kaucuk'], desc: 'Kaleci eldivenleri 1970’lerde yaygınlaştı. İlk eldivenler pamuklu kumaştan yapılıyor, avuç içine lastik kabarcıklar ekleniyordu.', fact: 'Uzun yıllar boyunca kaleciler çıplak elle oynadı.' },
+    /* D — Modern futbol */
+    { id: 'wctrophy', room: 'D', model: 'wcTrophy', name: 'FIFA Dünya Kupası Kupası', date: '1974’ten beri', size: '36,8 cm · 6,175 kg', mats: ['altin', 'tas'], desc: 'Silvio Gazzaniga’nın tasarladığı kupada iki figür dünyayı taşır. 18 ayar altından yapılmıştır; tabanında iki yeşil malakit halka vardır.', fact: 'Orijinal kupa FIFA’da kalır; şampiyonlara kopyası verilir.' },
+    { id: 'ucl', room: 'D', model: 'uclTrophy', name: 'UEFA Şampiyonlar Ligi Kupası', date: '1967 tasarımı', size: '74 cm · 7,5 kg', mats: ['metal'], desc: 'Büyük kulpları nedeniyle “Büyük Kulaklar” olarak anılır. Bugünkü kupa 1967’den beri kullanılmaktadır.', fact: 'Turnuva 1992’de Avrupa Kupası’ndan Şampiyonlar Ligi’ne dönüştü.' },
+    { id: 'bootModern', room: 'D', model: 'bootModern', name: 'Örgü üst yüzeyli modern krampon', date: '2010’lar – günümüz', size: 'Uzunluk yaklaşık 28 cm · 200 g altı', mats: ['sentetik', 'plastik'], desc: 'Örgü kumaştan üst yüzey, karbon veya plastik taban ve bıçak biçimli çiviler. Ağırlık, 19. yüzyıl botlarının yarısından da azdır.', fact: 'Bazı kramponlar oyuncunun ayağının taranmasıyla kişiye özel üretilir.' },
+    { id: 'gloveModern', room: 'D', model: 'gloveModern', name: 'Lateks kaleci eldiveni', date: 'Günümüz', size: 'Yetişkin bedeni', mats: ['sentetik', 'kaucuk'], desc: 'Avuç içindeki yumuşak lateks topu tutmayı kolaylaştırır. Parmak koruyucular ve geniş bilek bandı sakatlıkları azaltır.', fact: 'Kaleciler maç öncesi eldivenlerin lateks yüzeyini suyla ıslatır.' },
+    { id: 'rihla', room: 'D', model: 'rihla', name: 'Sensörlü 20 panelli top', date: '2022', size: 'Ø 22 cm · yaklaşık 420 g', mats: ['sentetik'], desc: 'Topun içindeki hareket sensörü, topa her dokunuşu saniyede yüzlerce kez ölçer. Veriler yarı otomatik ofsayt teknolojisinde kullanıldı.', fact: 'Paneller dikilmez; ısıyla birbirine yapıştırılır.' },
+    { id: 'trionda', room: 'D', model: 'trionda', name: 'Dört panelli top', date: '2026', size: 'Ø 22 cm', mats: ['sentetik'], desc: '2026 Dünya Kupası topu yalnızca dört panelden oluşur. Kırmızı, yeşil ve mavi renkler üç ev sahibi ülkeyi; altın ayrıntılar kupayı temsil eder. Bir panelde hareket sensörü bulunur.', fact: 'Panel sayısı azaldıkça top daha düzgün bir küreye yaklaşır.' },
+    { id: 'turf', room: 'D', model: 'turf', name: 'Hibrit çim kesiti', date: 'Günümüz', size: 'Kesit 30 × 30 cm', mats: ['cim', 'sentetik'], desc: 'Modern stadyumlarda doğal çim, toprağa dikilen sentetik liflerle güçlendirilir. Toprak altında ısıtma ve drenaj boruları bulunur.', fact: 'Çim yaklaşık 2,5 – 3 cm boyunda tutulur.' },
+    { id: 'shinModern', room: 'D', model: 'shinModern', name: 'Karbon tekmelik', date: 'Günümüz', size: 'Yükseklik yaklaşık 18 cm', mats: ['sentetik', 'kumas'], desc: 'Karbon fiber ve köpükten yapılan modern tekmelikler hem hafif hem darbeye dayanıklıdır.', fact: 'Tekmelik takmak 1990’dan beri zorunludur.' },
+    /* E — Türkiye salonu */
+    { id: 'jerseyTr', room: 'E', model: 'jerseyTr', name: 'Kadıköy çayırlarının forması (temsili)', date: '1900’ler', size: 'Yetişkin bedeni', mats: ['kumas'], desc: 'İlk Türk futbolcuların kullandığı formaları temsil eden bir modeldir. Black Stockings, adını oyuncuların giydiği siyah çoraplardan almıştı.', fact: 'Takım, polisin dikkatini çekmemek için İngilizce bir ad seçmişti.' },
+    { id: 'ball1923', room: 'E', model: 'ball1923', name: '1923 dönemi maç topu (temsili)', date: '26 Ekim 1923', size: 'Ø yaklaşık 22 cm', mats: ['deri', 'kaucuk'], desc: 'Türkiye’nin Taksim Stadı’nda Romanya ile oynadığı ilk millî maçın dönemini temsil eden bağcıklı deri top.', fact: 'Maç 2–2 bitti; iki golü de Zeki Rıza Sporel attı.' },
+    { id: 'uefacup', room: 'E', model: 'uefaCupTrophy', name: 'UEFA Kupası', date: '17 Mayıs 2000', size: 'Yaklaşık 15 kg', mats: ['metal', 'tas'], desc: 'Galatasaray, Kopenhag’daki finalde Arsenal’i penaltılarda 4–1 yenerek bu kupayı kazandı. Bir Türk kulübünün kazandığı ilk Avrupa kupasıdır.', fact: 'Aynı yıl Galatasaray, Real Madrid’i yenerek UEFA Süper Kupası’nı da kazandı.' },
+    { id: 'medal2002', room: 'E', model: 'medal', name: '2002 üçüncülük madalyası (temsili)', date: '29 Haziran 2002', size: 'Ø yaklaşık 8 cm', mats: ['altin', 'kumas'], desc: 'Türkiye, 2002 Dünya Kupası’nın üçüncülük maçında Güney Kore’yi 3–2 yendi. Hakan Şükür, maçın 11. saniyesinde Dünya Kupası tarihinin en hızlı golünü attı.', fact: 'Türkiye’nin Dünya Kupası’ndaki en iyi derecesi üçüncülüktür.' },
+    { id: 'scarf', room: 'E', model: 'scarf', name: 'Taraftar atkısı', date: 'Günümüz', size: 'Uzunluk yaklaşık 140 cm', mats: ['kumas'], desc: 'Örgü atkılar taraftar kültürünün simgesidir. Kulüp renkleri kuşaktan kuşağa aktarılır.', fact: 'Tribünde birlikte açılan atkılar, taraftarların görsel bir gösterisine dönüşür.' }
+  ]
+};

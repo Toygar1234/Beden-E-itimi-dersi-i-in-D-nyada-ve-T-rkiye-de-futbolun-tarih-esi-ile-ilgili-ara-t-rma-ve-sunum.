@@ -1,0 +1,28 @@
+/* ==========================================================================
+   KUPALARIN TARİHİ (5. üye)
+   3B modeller temsilidir; ölçüler ve malzemeler kaynaklarda belirtilen
+   değerlere göre yaklaşık olarak modellenmiştir.
+   ========================================================================== */
+window.FTT = window.FTT || {};
+FTT.TROPHIES = {
+  member: 4,
+  hero: {
+    scene: 'montevideo1930', eyebrow: '05 · Kupaların tarihi', title: 'Kupaların <em>Tarihi</em>',
+    lead: 'Bir kupa yalnızca metal değildir: Bir turnuvanın hikâyesini, kazananların emeğini ve bir dönemin sanat anlayışını taşır.',
+    side: 'Dünyanın en eski turnuvası FA Cup’tan Jules Rimet’nin kayıp kupasına, “Büyük Kulaklar”dan Galatasaray’ın UEFA Kupası’na.'
+  },
+  list: [
+    { id: 'wc', model: 'wcTrophy', name: 'FIFA Dünya Kupası Kupası', since: '1974’ten beri', org: 'FIFA', designer: 'Silvio Gazzaniga (İtalya)', size: '36,8 cm · 6,175 kg', material: '18 ayar altın, tabanda iki malakit halka', story: 'Jules Rimet Kupası Brezilya’ya kalıcı olarak verildikten sonra yeni kupa için yarışma açıldı. İtalyan heykeltıraş Silvio Gazzaniga’nın, dünyayı taşıyan iki figürden oluşan tasarımı seçildi. Kupanın orijinali FIFA’da kalır; şampiyonlara bir kopyası verilir. Tabandaki plakalarda şampiyonların adı yazar.', fact: '2026 şampiyonu: İspanya' },
+    { id: 'rimet', model: 'rimetTrophy', name: 'Jules Rimet Kupası', since: '1930 – 1970', org: 'FIFA', designer: 'Abel Lafleur (Fransa)', size: 'yaklaşık 35 cm · 3,8 kg', material: 'Altın kaplama gümüş, lapis lazuli (mavi taş) taban', story: 'Kanatlı zafer tanrıçası Nike’nin sekizgen bir kâseyi taşıdığı bir tasarımdı. 1966’da Londra’da sergilenirken çalındı ve “Pickles” adlı bir köpek tarafından bulundu. Brezilya 1970’te üçüncü kez şampiyon olunca kupayı kalıcı olarak aldı. Ancak kupa 1983’te Rio de Janeiro’da yeniden çalındı ve bir daha bulunamadı.', fact: 'Kayıp kupa' },
+    { id: 'ucl', model: 'uclTrophy', name: 'UEFA Şampiyonlar Ligi Kupası', since: '1955–56’dan beri (bugünkü tasarım 1967)', org: 'UEFA', designer: 'Jürg Stadelmann (Bern)', size: '74 cm · 7,5 kg', material: 'Gümüş', story: 'Avrupa Kupası adıyla başlayan turnuva 1992’de Şampiyonlar Ligi adını aldı. İki büyük kulpu yüzünden kupaya “Büyük Kulaklar” (Orejona) denir. İlk beş kupayı Real Madrid kazandı.', fact: '“Büyük Kulaklar”' },
+    { id: 'uefacup', model: 'uefaCupTrophy', name: 'UEFA Kupası / Avrupa Ligi Kupası', since: '1971–72’den beri', org: 'UEFA', designer: 'UEFA', size: 'yaklaşık 15 kg', material: 'Gümüş, sarı mermer kaide', story: 'UEFA Kupası, 2009’da Avrupa Ligi adını aldı. Galatasaray 17 Mayıs 2000’de Kopenhag’da Arsenal’i penaltılarda yenerek bu kupayı kazandı. Bu, bir Türk kulübünün kazandığı ilk Avrupa kupasıdır.', fact: 'Galatasaray, 2000' },
+    { id: 'delaunay', model: 'delaunayTrophy', name: 'Henri Delaunay Kupası (EURO)', since: '1960’tan beri', org: 'UEFA', designer: 'Arthus-Bertrand (ilk); 2008’de yenilendi', size: '60 cm · 8 kg (2008 sonrası)', material: 'Gümüş', story: 'Avrupa Şampiyonası fikrini ortaya atan UEFA’nın ilk genel sekreteri Henri Delaunay’nin adını taşır. İlk turnuvayı 1960’ta Sovyetler Birliği kazandı.', fact: 'İlk şampiyon: SSCB' },
+    { id: 'facup', model: 'faCupTrophy', name: 'FA Cup', since: '1871–72’den beri', org: 'The FA', designer: 'Bugünkü kupa 1911 tasarımına dayanır', size: 'yaklaşık 61 cm', material: 'Gümüş', story: 'Hâlâ oynanan en eski futbol turnuvasıdır. İlk finali 1872’de Wanderers kazandı. Turnuva tarihinde birkaç kupa kullanıldı; bugünkü kupa 1911’deki tasarımın kopyasıdır.', fact: 'En eski turnuva' },
+    { id: 'copa', model: null, name: 'Copa América', since: '1916’dan beri', org: 'CONMEBOL', size: '—', material: 'Gümüş', story: 'Güney Amerika Şampiyonası adıyla 1916’da başladı. Hâlâ oynanan en eski millî takımlar turnuvasıdır. Aynı yıl Güney Amerika Futbol Konfederasyonu (CONMEBOL) da kuruldu.', fact: 'En eski millî turnuva' },
+    { id: 'libertadores', model: null, name: 'Copa Libertadores', since: '1960’tan beri', org: 'CONMEBOL', size: '—', material: 'Gümüş', story: 'Güney Amerika’nın kulüpler turnuvasıdır. Adını kıtanın bağımsızlık kahramanlarından alır. İlk şampiyon Uruguay’dan Peñarol oldu.', fact: 'İlk şampiyon: Peñarol' },
+    { id: 'wwc', model: null, name: 'FIFA Kadınlar Dünya Kupası', since: '1991’den beri', org: 'FIFA', size: '—', material: '—', story: 'İlk turnuva 1991’de Çin’de düzenlendi ve ABD şampiyon oldu. 2023’te İspanya kazandı; böylece İspanya 2026’da erkekler ve kadınlar dünya şampiyonluğunu aynı anda elinde tutan ilk ülke oldu.', fact: 'İlk: ABD, 1991' },
+    { id: 'ballon', model: null, name: 'Ballon d’Or (Altın Top)', since: '1956’dan beri', org: 'France Football', size: '—', material: '—', story: 'Fransız France Football dergisinin verdiği bireysel ödüldür. İlk sahibi Stanley Matthews’tur. Sovyet kaleci Lev Yaşin (1963), ödülü kazanan tek kalecidir. En çok kazanan oyuncu Lionel Messi’dir.', fact: 'Tek kaleci: Yaşin' },
+    { id: 'superlig', model: 'superLigTrophy', name: 'Süper Lig Şampiyonluk Kupası', since: '1959’dan beri (lig)', org: 'TFF', size: '—', material: 'Gümüş renkli metal (temsili model)', story: 'Ulusal lig 1959’da Millî Lig adıyla başladı; ilk şampiyon Fenerbahçe’dir. Lig 2002–03 sezonundan beri Süper Lig adını taşır. Şampiyonluk sayısına göre kulüplere yıldız verilmesi geleneği vardır.', fact: 'İlk: Fenerbahçe, 1959' },
+    { id: 'trkupa', model: null, name: 'Türkiye Kupası', since: '1962–63’ten beri', org: 'TFF', size: '—', material: '—', story: 'Türkiye’nin ulusal kupa turnuvasıdır. Galatasaray ilk şampiyon oldu. Turnuvada büyük kulüplerle alt lig takımları karşılaşabildiği için sürpriz sonuçlar yaşanır.', fact: 'İlk: Galatasaray' }
+  ]
+};

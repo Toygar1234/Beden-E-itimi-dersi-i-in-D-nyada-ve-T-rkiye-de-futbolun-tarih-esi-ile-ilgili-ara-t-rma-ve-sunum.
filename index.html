@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="tr" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Futbolun Zaman Yolculuğu</title>
+  <meta name="description" content="Dünyada ve Türkiye'de futbolun tarihçesi: 3B müze, etkileşimli kronoloji, tarih atlası, dünya küresi, simülasyonlar, bilgi yarışması ve sunum modu. Beden Eğitimi dersi grup araştırma projesi." />
+  <meta name="theme-color" content="#1b2a4a" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231b2a4a'/%3E%3Ccircle cx='32' cy='32' r='17' fill='%23efe6d2'/%3E%3Cpath d='M32 22l8 6-3 9h-10l-3-9z' fill='%231b2a4a'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="css/fonts.css" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/views.css" />
+  <link rel="stylesheet" href="css/sections.css" />
+  <link rel="stylesheet" href="css/footer.css" />
+</head>
+<body>
+  <a class="skip-link" href="#views">İçeriğe geç</a>
+
+  <!-- Sinematik giriş perdesi -->
+  <div id="curtain" class="curtain" role="dialog" aria-modal="true" aria-labelledby="curtain-title">
+    <div class="curtain__inner">
+      <p class="eyebrow curtain__eyebrow">Beden Eğitimi Dersi · Grup Araştırma Projesi</p>
+      <h1 id="curtain-title" class="curtain__title"><span>Futbolun</span> <em>Zaman Yolculuğu</em></h1>
+      <p class="curtain__sub">Dünyada ve Türkiye'de futbolun tarihçesi — etkileşimli bir dijital sergi</p>
+      <div class="curtain__bar" aria-hidden="true"><span id="curtain-progress"></span></div>
+      <p class="curtain__status" id="curtain-status" aria-live="polite">Sergi hazırlanıyor…</p>
+      <button class="btn btn--primary btn--lg curtain__enter" id="curtain-enter" type="button" disabled>Sergiye gir</button>
+    </div>
+  </div>
+
+  <!-- Üst çubuk -->
+  <header class="topbar" id="topbar">
+    <a class="brand" href="#/" aria-label="Ana sayfa">
+      <span class="brand__mark" aria-hidden="true"></span>
+      <span class="brand__name">Futbolun <em>Zaman Yolculuğu</em></span>
+    </a>
+    <p class="topbar__label" id="topbar-label">Beden Eğitimi · Araştırma Sergisi</p>
+    <div class="topbar__actions">
+      <button class="btn btn--accent btn--sm" type="button" data-action="present" title="Sınıf sunumunu başlat (P)">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><span>Sunum Modu</span>
+      </button>
+      <button class="icon-btn" type="button" data-action="settings" aria-label="Ayarlar" title="Ayarlar">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
+      </button>
+      <button class="icon-btn menu-toggle" type="button" data-action="menu" aria-label="Menüyü aç" aria-expanded="false" aria-controls="menu">
+        <span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Tam ekran menü -->
+  <nav class="menu" id="menu" aria-label="Bölümler" hidden>
+    <div class="menu__paint" aria-hidden="true"><canvas id="menu-preview"></canvas></div>
+    <div class="menu__inner">
+      <p class="eyebrow">Sergi katalogu</p>
+      <ol class="menu__list" id="menu-list"></ol>
+    </div>
+  </nav>
+
+  <!-- Ayarlar paneli -->
+  <div class="settings" id="settings" hidden>
+    <h2 class="settings__title">Ayarlar</h2>
+    <div class="settings__row"><span>Tema</span>
+      <div class="seg" role="group" aria-label="Tema">
+        <button type="button" data-theme-set="light" aria-pressed="true">Gündüz</button>
+        <button type="button" data-theme-set="dark" aria-pressed="false">Gece müzesi</button>
+      </div>
+    </div>
+    <div class="settings__row"><span>Yazı boyutu</span>
+      <div class="seg" role="group" aria-label="Yazı boyutu">
+        <button type="button" data-fs="1" aria-pressed="true">Normal</button>
+        <button type="button" data-fs="1.15" aria-pressed="false">Büyük</button>
+        <button type="button" data-fs="1.3" aria-pressed="false">Akıllı tahta</button>
+      </div>
+    </div>
+    <div class="settings__row"><span>Animasyonlar</span>
+      <div class="seg" role="group" aria-label="Animasyonlar">
+        <button type="button" data-motion="on" aria-pressed="true">Açık</button>
+        <button type="button" data-motion="off" aria-pressed="false">Durdur</button>
+      </div>
+    </div>
+    <div class="settings__row"><span>3B kalite</span>
+      <div class="seg" role="group" aria-label="3B kalite">
+        <button type="button" data-quality="high" aria-pressed="true">Yüksek</button>
+        <button type="button" data-quality="low" aria-pressed="false">Hızlı</button>
+      </div>
+    </div>
+    <div class="settings__row"><span>Tam ekran</span><button class="btn btn--ghost btn--sm" type="button" data-action="fullscreen">Aç / kapat (F)</button></div>
+    <p class="settings__note">Klavye: ← → bölümler · P sunum · M menü · F tam ekran · Esc kapat</p>
+  </div>
+
+  <!-- Bölümler (her biri JS ile doldurulur) -->
+  <main id="views" class="views" tabindex="-1">
+    <section class="view view--home" data-view="home" aria-label="Ana sayfa"></section>
+    <section class="view view--scroll" data-view="giris" aria-label="Giriş ve araştırma"></section>
+    <section class="view view--scroll" data-view="dunya" aria-label="Dünya futbol tarihi"></section>
+    <section class="view view--scroll" data-view="turkiye" aria-label="Türkiye futbol tarihi"></section>
+    <section class="view view--scroll" data-view="kulupler" aria-label="Kulüplerin tarihi"></section>
+    <section class="view view--scroll" data-view="kupalar" aria-label="Kupaların tarihi"></section>
+    <section class="view view--scroll" data-view="efsaneler" aria-label="Efsaneler ve ekipman"></section>
+    <section class="view view--scroll" data-view="kronoloji" aria-label="Etkileşimli kronoloji"></section>
+    <section class="view view--scroll" data-view="atlas" aria-label="Tarih atlası"></section>
+    <section class="view view--stage" data-view="kure" aria-label="3B dünya küresi"></section>
+    <section class="view view--stage" data-view="muze" aria-label="3B futbol müzesi"></section>
+    <section class="view view--scroll" data-view="simulasyon" aria-label="Simülasyonlar"></section>
+    <section class="view view--scroll" data-view="yarisma" aria-label="Bilgi yarışması"></section>
+    <section class="view view--scroll" data-view="kaynakca" aria-label="Kaynakça ve araştırma arşivi"></section>
+  </main>
+
+  <!-- Sunum modu katmanı -->
+  <div class="present" id="present" hidden></div>
+  <!-- Bölüm geçiş perdesi -->
+  <div class="veil" id="veil" aria-hidden="true"><canvas id="veil-canvas"></canvas></div>
+  <!-- Modal kökü -->
+  <div id="modal-root"></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <noscript><div class="noscript">Bu sergi etkileşimli bölümler için JavaScript gerektirir. Lütfen tarayıcınızda JavaScript'i etkinleştirin.</div></noscript>
+
+  <!-- Kütüphane (yerel; internet gerekmez) -->
+  <script src="assets/vendor/three.min.js"></script>
+  <!-- Veri -->
+  <script src="js/data/geo.js"></script>
+  <script src="js/data/team.js"></script>
+  <script src="js/data/world.js"></script>
+  <script src="js/data/turkey.js"></script>
+  <script src="js/data/clubs.js"></script>
+  <script src="js/data/trophies.js"></script>
+  <script src="js/data/legends.js"></script>
+  <script src="js/data/timeline.js"></script>
+  <script src="js/data/places.js"></script>
+  <script src="js/data/museum.js"></script>
+  <script src="js/data/quiz.js"></script>
+  <script src="js/data/sources.js"></script>
+  <script src="js/data/presentation.js"></script>
+  <!-- Çekirdek -->
+  <script src="js/core/util.js"></script>
+  <script src="js/core/painter.js"></script>
+  <script src="js/core/app.js"></script>
+  <!-- 3B -->
+  <script src="js/three/kit.js"></script>
+  <script src="js/three/textures.js"></script>
+  <script src="js/three/models.js"></script>
+  <script src="js/three/hero.js"></script>
+  <script src="js/three/museum.js"></script>
+  <script src="js/three/inspector.js"></script>
+  <script src="js/three/globe.js"></script>
+  <!-- Bölümler -->
+  <script src="js/sections/common.js"></script>
+  <script src="js/sections/home.js"></script>
+  <script src="js/sections/chapters.js"></script>
+  <script src="js/sections/clubs.js"></script>
+  <script src="js/sections/trophies.js"></script>
+  <script src="js/sections/legends.js"></script>
+  <script src="js/sections/timeline.js"></script>
+  <script src="js/sections/atlas.js"></script>
+  <script src="js/sections/globe-view.js"></script>
+  <script src="js/sections/museum-view.js"></script>
+  <script src="js/sections/sims.js"></script>
+  <script src="js/sections/quiz.js"></script>
+  <script src="js/sections/sources.js"></script>
+  <script src="js/sections/present.js"></script>
+  <script src="js/sections/footer.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
