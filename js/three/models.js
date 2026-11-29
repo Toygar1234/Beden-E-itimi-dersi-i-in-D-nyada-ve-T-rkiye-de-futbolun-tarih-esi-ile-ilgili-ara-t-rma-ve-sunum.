@@ -18,9 +18,9 @@
     leather: (hex, worn, rep, bs) => mc('L' + hex + worn + rep, () => { const t = F.T.leather(hex, { worn: worn == null ? 0.3 : worn, rep: rep || 2 }); return tag(new THREE.MeshStandardMaterial({ map: t.map, bumpMap: t.bump, bumpScale: bs || 0.006, roughnessMap: t.rough, roughness: 1, metalness: 0, envMapIntensity: 0.7 }), 'deri'); }),
     rubber: (hex) => mc('R' + hex, () => tag(new THREE.MeshStandardMaterial({ color: hex, roughness: 0.86, metalness: 0 }), 'kaucuk')),
     metal: (hex, r) => mc('M' + hex + r, () => { const t = F.T.brushed(); return tag(new THREE.MeshStandardMaterial({ color: hex, metalness: 1, roughness: r == null ? 0.2 : r, roughnessMap: t.rough }), 'metal'); }),
-    gold: (r) => mc('G' + r, () => tag(new THREE.MeshStandardMaterial({ color: 0xe3b24c, metalness: 1, roughness: r == null ? 0.22 : r }), 'altin')),
+    gold: (r) => mc('G' + r, () => tag(new THREE.MeshStandardMaterial({ color: 0xe8b850, metalness: 1, roughness: r == null ? 0.22 : r, envMapIntensity: 1.5 }), 'altin')),
     bronze: () => mc('BR', () => tag(new THREE.MeshStandardMaterial({ color: 0xb8814a, metalness: 1, roughness: 0.32 }), 'altin')),
-    silver: (r) => mc('S' + r, () => tag(new THREE.MeshStandardMaterial({ color: 0xdfe2e6, metalness: 1, roughness: r == null ? 0.14 : r }), 'metal')),
+    silver: (r) => mc('S' + r, () => tag(new THREE.MeshStandardMaterial({ color: 0xdfe2e6, metalness: 1, roughness: r == null ? 0.14 : r, envMapIntensity: 1.4 }), 'metal')),
     wood: (hex, rep) => mc('W' + hex + rep, () => { const t = F.T.wood(hex, { rep: rep || 1 }); return tag(new THREE.MeshStandardMaterial({ map: t.map, bumpMap: t.bump, bumpScale: 0.004, roughnessMap: t.rough, roughness: 1 }), 'ahsap'); }),
     fabric: (a, b, o, rep) => mc('F' + a + b + JSON.stringify(o || {}) + rep, () => { const t = F.T.fabric(a, b, o); t.map.repeat.set(rep || 8, rep || 8); t.bump.repeat.copy(t.map.repeat); t.rough.repeat.copy(t.map.repeat); return tag(new THREE.MeshStandardMaterial({ map: t.map, bumpMap: t.bump, bumpScale: 0.004, roughnessMap: t.rough, roughness: 1, side: THREE.DoubleSide }), (o && o.pattern === 'carbon') ? 'sentetik' : 'kumas'); }),
     plastic: (hex, r, cc) => mc('P' + hex + r + cc, () => tag(new THREE.MeshPhysicalMaterial({ color: hex, roughness: r == null ? 0.35 : r, metalness: 0, clearcoat: cc || 0.3, clearcoatRoughness: 0.3 }), 'sentetik')),
@@ -309,7 +309,7 @@
     const gc = F.T.canvas(512, 256), cx = gc.getContext('2d'); cx.fillStyle = '#000'; cx.fillRect(0, 0, 512, 256);
     if (F.GEO) { cx.fillStyle = '#fff'; F.GEO.world.forEach((c) => c.r.forEach((ring) => { cx.beginPath(); for (let i = 0; i < ring.length; i += 2) { const x = ((ring[i] + 180) / 360) * 512, y = ((90 - ring[i + 1]) / 180) * 256; i ? cx.lineTo(x, y) : cx.moveTo(x, y); } cx.fill(); })); }
     const bt = F.T.tex(gc, { srgb: false });
-    const globeMat = mc('wcglobe', () => tag(new THREE.MeshStandardMaterial({ color: 0xe3b24c, metalness: 1, roughness: 0.2, bumpMap: bt, bumpScale: 0.02 }), 'altin'));
+    const globeMat = mc('wcglobe', () => tag(new THREE.MeshStandardMaterial({ color: 0xe8b850, metalness: 1, roughness: 0.2, bumpMap: bt, bumpScale: 0.02, envMapIntensity: 1.5 }), 'altin'));
     const globe = mesh(new THREE.SphereGeometry(0.062, 64, 48), globeMat); globe.position.y = 0.306; globe.rotation.y = 1.2; g.add(globe);
     return g;
   };

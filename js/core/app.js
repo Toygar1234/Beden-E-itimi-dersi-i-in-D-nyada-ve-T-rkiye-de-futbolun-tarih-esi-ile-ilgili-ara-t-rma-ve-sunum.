@@ -132,9 +132,10 @@
     if (el.classList.contains('view--scroll')) onScroll(el);
   }
   function onScroll(el) {
-    const tb = $('#topbar');
-    tb.classList.toggle('is-solid', el.scrollTop > innerHeight * 0.6);
-    tb.classList.toggle('is-dark', el.scrollTop <= innerHeight * 0.6 && !!el.querySelector(':scope > .phero'));
+    const tb = $('#topbar'); const hero = el.querySelector(':scope > .phero, :scope > .pband');
+    const limit = hero ? hero.offsetHeight - 70 : 40;
+    tb.classList.toggle('is-solid', el.scrollTop > 12);
+    tb.classList.toggle('is-dark', el.scrollTop <= limit && !!hero);
   }
 
   /* ---------- Menü ---------- */

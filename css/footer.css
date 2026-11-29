@@ -46,6 +46,8 @@
   grid-template-columns: calc(440 * var(--u)) calc(240 * var(--u)) calc(240 * var(--u)) 1fr; align-items: start;
   width: calc(1440 * var(--u)); margin: 0 auto; padding: calc(86 * var(--u)) calc(100 * var(--u)) 0 calc(160 * var(--u));
 }
+.footer .brand { display: block; gap: 0; min-width: 0; text-decoration: none; }
+.footer .brand p, .footer .brand h2 { color: inherit; }
 .brand__logo { display: inline-flex; align-items: center; gap: calc(10 * var(--u)); font-family: var(--serif); font-size: calc(19 * var(--u)); font-weight: 600; letter-spacing: -0.01em; }
 .brand__tile {
   width: calc(30 * var(--u)); height: calc(30 * var(--u)); border-radius: calc(8 * var(--u)); position: relative; flex: none;
@@ -92,7 +94,7 @@
   .footer { --u: 1px; display: flex; flex-direction: column; height: auto; min-height: 100svh; }
   .footer__stage::after { background: linear-gradient(to bottom, var(--f-paper) 0%, color-mix(in srgb, var(--f-paper) 95%, transparent) 50%, color-mix(in srgb, var(--f-paper) 80%, transparent) 68%, transparent 90%); }
   .footer__content { grid-template-columns: auto auto auto; justify-content: space-between; column-gap: 12px; row-gap: 36px; width: 100%; padding: 40px 20px 0; margin-bottom: max(34vw, 150px); }
-  .brand { grid-column: 1 / -1; }
+  .footer .brand { grid-column: 1 / -1; }
   .brand__title { font-size: 23px; }
   .brand__text { max-width: 34em; font-size: 14px; }
   .brand__cta { height: 38px; padding: 0 18px 0 16px; border-radius: 8px; font-size: 13px; }

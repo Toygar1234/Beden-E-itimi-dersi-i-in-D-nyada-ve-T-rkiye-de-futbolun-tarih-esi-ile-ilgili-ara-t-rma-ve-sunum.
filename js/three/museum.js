@@ -41,10 +41,10 @@
       const [x0, z0, x1, z1] = rm.rect; const w = x1 - x0, d = z1 - z0;
       const f = new THREE.Mesh(new THREE.PlaneGeometry(w, d), floorMat(rm.floor)); f.rotation.x = -Math.PI / 2; f.position.set((x0 + x1) / 2, 0.002, (z0 + z1) / 2); f.receiveShadow = true; scene.add(f);
       // Halı (salon rengi)
-      const rug = new THREE.Mesh(new THREE.PlaneGeometry(w - 2.2, d - 3.4), new THREE.MeshStandardMaterial({ color: new THREE.Color(rm.accent).lerp(new THREE.Color(0x2a2420), 0.55), roughness: 0.95 }));
+      const rug = new THREE.Mesh(new THREE.PlaneGeometry(w - 2.2, d - 3.4), new THREE.MeshStandardMaterial({ color: new THREE.Color(rm.accent).lerp(new THREE.Color(0x3a3028), 0.72), roughness: 0.95 }));
       rug.rotation.x = -Math.PI / 2; rug.position.set((x0 + x1) / 2, 0.006, (z0 + z1) / 2 + 0.6); rug.receiveShadow = true; scene.add(rug);
       // Salon adı zemine yazılı
-      const lab = new THREE.Mesh(new THREE.PlaneGeometry(Math.min(w - 1.6, 8.5), 1.3), new THREE.MeshStandardMaterial({ map: F.K.textTexture([rm.name, rm.id + ' · ' + rm.era], { w: 1024, h: 160, size: 70, sub: 34, bg: null, fg: '#f3ead6', border: null }), transparent: true, roughness: 0.8 }));
+      const lab = new THREE.Mesh(new THREE.PlaneGeometry(Math.min(w - 1.6, 8.0), 1.25), new THREE.MeshStandardMaterial({ map: F.K.textTexture([rm.id + ' · ' + rm.name, rm.era], { w: 1024, h: 160, size: 62, sub: 30, bg: '#15213b', fg: '#ecd49a', border: '#c39a43' }), roughness: 0.6 }));
       lab.rotation.x = -Math.PI / 2; lab.position.set((x0 + x1) / 2, 0.012, z0 + 1.05); scene.add(lab);
       rooms[rm.id] = { def: rm, center: new THREE.Vector3((x0 + x1) / 2, 0, (z0 + z1) / 2 + 0.5), size: Math.max(w, d) };
     });

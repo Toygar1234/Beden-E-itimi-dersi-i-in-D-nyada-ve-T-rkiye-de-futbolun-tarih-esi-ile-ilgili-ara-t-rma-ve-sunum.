@@ -290,6 +290,7 @@ ul, ol { margin: 0; padding: 0; }
 .topbar.is-dark { color: var(--on-dark); }
 .topbar.is-solid { background: rgb(239 230 210 / 0.86); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); box-shadow: 0 1px 0 var(--line); }
 :root[data-theme="dark"] .topbar.is-solid { background: rgb(17 28 51 / 0.86); }
+.topbar.is-solid.is-dark { background: rgb(12 20 40 / 0.62); box-shadow: 0 1px 0 rgb(243 234 214 / .1); }
 .topbar.is-dark .icon-btn { border-color: rgb(243 234 214 / 0.3); }
 .topbar.is-dark .icon-btn:hover { background: rgb(243 234 214 / 0.12); }
 .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; min-width: 0; }

@@ -27,12 +27,13 @@
   K.env = function (renderer) {
     if (envCache) return envCache;
     const scene = new THREE.Scene();
-    const room = new THREE.Mesh(new THREE.BoxGeometry(10, 6, 10), new THREE.MeshBasicMaterial({ color: 0x3a3640, side: THREE.BackSide }));
+    const room = new THREE.Mesh(new THREE.BoxGeometry(10, 6, 10), new THREE.MeshBasicMaterial({ color: 0x6a6258, side: THREE.BackSide }));
     room.position.y = 2; scene.add(room);
     const floor = new THREE.Mesh(new THREE.PlaneGeometry(10, 10), new THREE.MeshBasicMaterial({ color: 0x2a221c }));
     floor.rotation.x = -Math.PI / 2; floor.position.y = -0.99; scene.add(floor);
     const panel = (w, h, x, y, z, c, ry, rx) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: c })); m.position.set(x, y, z); m.rotation.y = ry || 0; m.rotation.x = rx || 0; scene.add(m); };
-    panel(4, 2, 0, 4.9, 0, new THREE.Color(6, 5.4, 4.6), 0, Math.PI / 2);
+    panel(4, 2, 0, 4.9, 0, new THREE.Color(7, 6.3, 5.4), 0, Math.PI / 2);
+    panel(3, 2.2, 0, 2.2, 4.9, new THREE.Color(2.4, 2.2, 1.9), Math.PI);
     panel(1.6, 3, -4.9, 2, 0, new THREE.Color(2.2, 2.0, 1.8), Math.PI / 2);
     panel(1.2, 2.4, 4.9, 2.5, 1.5, new THREE.Color(1.2, 1.4, 2.0), -Math.PI / 2);
     panel(2.5, 1, 0, 2.2, -4.9, new THREE.Color(2.6, 2.1, 1.4), 0);

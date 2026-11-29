@@ -19,7 +19,7 @@
     const cyc = new THREE.Mesh(new THREE.CylinderGeometry(6, 6, 6, 64, 1, true, Math.PI * 0.5, Math.PI), new THREE.MeshStandardMaterial({ color: o.cyc || 0x1d2b4c, roughness: 0.95, side: THREE.BackSide }));
     cyc.position.set(0, 2.6, 0); scene.add(cyc);
     const floor = new THREE.Mesh(new THREE.CircleGeometry(6, 64), new THREE.MeshStandardMaterial({ color: o.floor || 0x1a2644, roughness: 0.9 })); floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; scene.add(floor);
-    const disc = new THREE.Mesh(new THREE.CylinderGeometry(0.75, 0.8, 0.05, 64), new THREE.MeshStandardMaterial({ color: 0x0f1830, roughness: 0.35, metalness: 0.2 })); disc.position.y = 0.025; disc.receiveShadow = true; scene.add(disc);
+    const disc = new THREE.Mesh(new THREE.CylinderGeometry(0.75, 0.8, 0.05, 64), new THREE.MeshStandardMaterial({ color: 0x0f1830, roughness: 0.62, metalness: 0.1 })); disc.position.y = 0.025; disc.receiveShadow = true; scene.add(disc);
     const ringm = new THREE.Mesh(new THREE.TorusGeometry(0.8, 0.008, 8, 96), new THREE.MeshStandardMaterial({ color: 0xc39a43, metalness: 1, roughness: 0.3 })); ringm.rotation.x = Math.PI / 2; ringm.position.y = 0.05; scene.add(ringm);
     scene.add(new THREE.HemisphereLight(0xfff3e0, 0x1a2240, 0.45));
     const key = new THREE.DirectionalLight(0xffecd2, 2.3); key.position.set(2.2, 4, 2.6); key.castShadow = true; key.shadow.mapSize.set(2048, 2048); key.shadow.radius = 4;
