@@ -85,7 +85,7 @@
     return { id: F.views[id] ? id : 'home', arg: m && m[2] ? decodeURIComponent(m[2]) : null };
   }
   F.go = function (id, arg) {
-    const h = '#/' + (id === 'home' ? '' : id) + (arg ? '/' + encodeURIComponent(arg) : '');
+    const h = '#' + (id === 'home' ? '' : id) + (arg ? '/' + encodeURIComponent(arg) : '');
     if (location.hash === h) route(); else location.hash = h;
   };
   let routing = false, pending = null;
@@ -142,7 +142,7 @@
   function buildMenu() {
     const list = $('#menu-list'); const prev = $('#menu-preview');
     F.ORDER.forEach((o) => {
-      const a = U.h('a', { href: '#/' + (o.id === 'home' ? '' : o.id), 'data-id': o.id },
+      const a = U.h('a', { href: '#' + (o.id === 'home' ? '' : o.id), 'data-id': o.id },
         U.h('span.menu__num', { text: o.num }), U.h('span.menu__title', { text: o.title }), U.h('span.menu__desc', { text: o.short }));
       const show = () => { try { F.Painter.into(prev, o.scene, 800, 1000); } catch (e) { /* */ } };
       a.addEventListener('mouseenter', show); a.addEventListener('focus', show);

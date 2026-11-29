@@ -15,7 +15,7 @@
       const capEl = h('p.home__cap', { text: caption('glasgow1872') });
       const strip = h('div.home__strip', { role: 'list' });
       chapters.forEach((o, i) => {
-        const b = h('a.home__chip', { href: '#/' + o.id, role: 'listitem', 'data-i': i },
+        const b = h('a.home__chip', { href: '#' + o.id, role: 'listitem', 'data-i': i },
           h('span.home__thumb', null, F.S.painting(o.scene, 320, 200)),
           h('span.home__chiptxt', null, h('span.home__chipnum', { text: o.num }), h('span.home__chiptitle', { text: o.title })));
         strip.append(b);
@@ -29,8 +29,8 @@
         h('div.home__side', null,
           h('p', { text: 'Topla oynanan oyunlar binlerce yıllık. Ama bugünkü futbol 1863’te Londra’da yazılan kurallarla doğdu. Bu sergide futbolun dünyada ve Türkiye’deki hikâyesini müzede, haritalarda ve oyunlarda keşfedin.' }),
           h('div.home__ctas', null,
-            h('a.btn.btn--light', { href: '#/giris' }, 'Keşfe başla'),
-            h('a.btn.btn--accent', { href: '#/muze' }, '3B müzeye gir'))
+            h('a.btn.btn--light', { href: '#giris' }, 'Keşfe başla'),
+            h('a.btn.btn--accent', { href: '#muze' }, '3B müzeye gir'))
         ),
         h('div.home__titlewrap', null,
           capEl,

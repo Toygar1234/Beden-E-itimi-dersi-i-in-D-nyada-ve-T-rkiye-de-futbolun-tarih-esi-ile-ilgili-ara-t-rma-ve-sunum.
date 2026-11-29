@@ -38,7 +38,7 @@
           eras)
       ), tip);
 
-      if (!F.K.supported) { stage.append(h('div.stage-fallback', null, h('div.card', { style: { padding: '24px', maxWidth: '480px', color: 'var(--ink)' } }, h('h3.h3', { text: '3B küre bu cihazda açılamadı' }), h('p.muted', { text: 'Aynı bilgileri Tarih Atlası bölümünde haritalar üzerinde inceleyebilirsiniz.' }), h('a.btn.btn--primary', { href: '#/atlas', style: { marginTop: '12px' } }, 'Tarih Atlası’na git')))); return; }
+      if (!F.K.supported) { stage.append(h('div.stage-fallback', null, h('div.card', { style: { padding: '24px', maxWidth: '480px', color: 'var(--ink)' } }, h('h3.h3', { text: '3B küre bu cihazda açılamadı' }), h('p.muted', { text: 'Aynı bilgileri Tarih Atlası bölümünde haritalar üzerinde inceleyebilirsiniz.' }), h('a.btn.btn--primary', { href: '#atlas', style: { marginTop: '12px' } }, 'Tarih Atlası’na git')))); return; }
 
       const showPanel = (nodes) => { panel.innerHTML = ''; panel.hidden = false; panel.append(h('button.icon-btn.panel__close', { type: 'button', 'aria-label': 'Kapat', html: ICON.close, onclick: () => { panel.hidden = true; } }), ...nodes); };
       const steps = F.PLACES.spread;

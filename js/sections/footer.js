@@ -42,7 +42,7 @@
         h('div.footer__fog', { 'aria-hidden': 'true' }),
         h('div.footer__content', null,
           h('div.brand', null,
-            h('a.brand__logo', { href: '#/', 'aria-label': 'Futbolun Zaman Yolculuğu ana sayfa' }, h('span.brand__tile'), 'Futbolun Zaman Yolculuğu'),
+            h('a.brand__logo', { href: '#', 'aria-label': 'Futbolun Zaman Yolculuğu ana sayfa' }, h('span.brand__tile'), 'Futbolun Zaman Yolculuğu'),
             h('h2.brand__title', { text: 'Bir oyunun binlerce yıllık hikâyesi' }),
             h('p.brand__text', { text: 'Antik top oyunlarından 2026 Dünya Kupası’na; Kadıköy çayırlarından Taksim Stadı’na. Dünya ve Türkiye futbol tarihini müze, harita, kronoloji ve oyunlarla anlatan bir Beden Eğitimi araştırma sergisi.' }),
             h('a.brand__cta', { href: '#', 'data-action': 'present', html: BALL + 'Sunumu başlat' }),
@@ -53,9 +53,9 @@
               h('li.chip2', { html: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7" /><path d="M20 4v7h-7" /></svg>' + (F.TIMELINE.dunya.length + F.TIMELINE.turkiye.length) + ' kronoloji kaydı' }),
               h('li.chip2', { html: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.8-4.5 4.2 1.1 6-5.4-2.9-5.4 2.9 1.1-6L3.2 9.4l6.1-.8Z" /></svg>' + Object.keys(F.SOURCES.list).length + ' kaynak' }))
           ),
-          col('Menü', [['Giriş', '#/giris'], ['Dünyada Futbol', '#/dunya'], ['Türkiye’de Futbol', '#/turkiye'], ['Kulüpler', '#/kulupler'], ['Kupalar', '#/kupalar']], true),
-          col('Keşfet', [['Efsaneler ve ekipman', '#/efsaneler'], ['Etkileşimli kronoloji', '#/kronoloji'], ['Tarih atlası', '#/atlas'], ['3B dünya küresi', '#/kure'], ['3B futbol müzesi', '#/muze'], ['Simülasyonlar', '#/simulasyon'], ['Bilgi yarışması', '#/yarisma']]),
-          col('Kurumlar', [['FIFA', 'https://inside.fifa.com', 1], ['UEFA', 'https://www.uefa.com', 1], ['IFAB', 'https://www.theifab.com', 1], ['TFF', 'https://www.tff.org', 1], ['The FA', 'https://www.thefa.com', 1], ['Kaynakça ve arşiv', '#/kaynakca']])
+          col('Menü', [['Giriş', '#giris'], ['Dünyada Futbol', '#dunya'], ['Türkiye’de Futbol', '#turkiye'], ['Kulüpler', '#kulupler'], ['Kupalar', '#kupalar']], true),
+          col('Keşfet', [['Efsaneler ve ekipman', '#efsaneler'], ['Etkileşimli kronoloji', '#kronoloji'], ['Tarih atlası', '#atlas'], ['3B dünya küresi', '#kure'], ['3B futbol müzesi', '#muze'], ['Simülasyonlar', '#simulasyon'], ['Bilgi yarışması', '#yarisma']]),
+          col('Kurumlar', [['FIFA', 'https://inside.fifa.com', 1], ['UEFA', 'https://www.uefa.com', 1], ['IFAB', 'https://www.theifab.com', 1], ['TFF', 'https://www.tff.org', 1], ['The FA', 'https://www.thefa.com', 1], ['Kaynakça ve arşiv', '#kaynakca']])
         )
       );
       fireflies(stage);

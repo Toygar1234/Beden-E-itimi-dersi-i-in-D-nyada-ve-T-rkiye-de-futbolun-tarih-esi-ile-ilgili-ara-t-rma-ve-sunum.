@@ -61,7 +61,7 @@
     const wrap = h('p.refs', null, h('span.refs__label', { text: 'Kaynaklar:' }));
     keys.forEach((k, i) => {
       const s = F.SOURCES.list[k]; if (!s) return;
-      const a = h('a.refs__item', { href: '#/kaynakca/' + k, title: s.t }, s.a);
+      const a = h('a.refs__item', { href: '#kaynakca/' + k, title: s.t }, s.a);
       wrap.append(a); if (i < keys.length - 1) wrap.append(' · ');
     });
     return wrap;
@@ -120,7 +120,7 @@
   /* Sonraki bölüm bağlantısı */
   S.next = function (id) {
     const i = F.ORDER.findIndex((o) => o.id === id); const n = F.ORDER[i + 1]; if (!n) return null;
-    const a = h('a.nextch', { href: '#/' + n.id, 'data-reveal': '' },
+    const a = h('a.nextch', { href: '#' + n.id, 'data-reveal': '' },
       h('div.nextch__paint', null, S.painting(n.scene, 960, 540)),
       h('div.nextch__txt', null, h('span.eyebrow', { text: 'Sıradaki bölüm · ' + n.num }), h('span.nextch__title', { text: n.title }), h('span.nextch__desc', { text: n.short + ' →' })));
     return a;

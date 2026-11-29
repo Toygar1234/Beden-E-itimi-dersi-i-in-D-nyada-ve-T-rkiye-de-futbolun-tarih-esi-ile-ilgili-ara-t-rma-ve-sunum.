@@ -22,7 +22,7 @@
   function spreadWidget() {
     const list = h('ol.spreadlist', { 'data-reveal': '' });
     F.PLACES.spread.slice(0, 18).forEach((s) => list.append(h('li', null, h('span.year', { text: s.y }), h('span', { text: s.t }))));
-    return h('div.spreadw', null, list, h('a.btn.btn--primary', { href: '#/kure' }, '🌍 3B kürede yayılışı izle'));
+    return h('div.spreadw', null, list, h('a.btn.btn--primary', { href: '#kure' }, '🌍 3B kürede yayılışı izle'));
   }
   /* ---- Büyük üçlü: kuruluş ve futbol şubesi ayrı ---- */
   function bigThree(ch) {
@@ -75,11 +75,11 @@
         team.append(h('article.card.team__card', null,
           h('span.team__badge', { text: m.captain ? 'Kaptan' : String(i + 1) }),
           name, h('span.team__role', { text: m.role }),
-          h('a.team__link', { href: '#/' + m.topic, text: 'Bölümüne git →' })));
+          h('a.team__link', { href: '#' + m.topic, text: 'Bölümüne git →' })));
       });
       const map = h('div.sitemap');
       F.ORDER.filter((o) => o.id !== 'home' && o.id !== 'giris').forEach((o) => map.append(
-        h('a.card.card--hover.sitemap__card', { href: '#/' + o.id, 'data-reveal': '' },
+        h('a.card.card--hover.sitemap__card', { href: '#' + o.id, 'data-reveal': '' },
           h('div.card__media', null, S().painting(o.scene, 480, 300)),
           h('div.card__body', null, h('span.eyebrow', { text: o.num }), h('h3.card__title', { text: o.title }), h('p.card__meta', { text: o.short })))));
       el.append(h('div.page', null,

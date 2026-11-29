@@ -68,7 +68,7 @@
         detail.innerHTML = '';
         detail.append(...[h('div.tl__dhead', null, h('span.year.tl__dy', { text: e.d }), h('span.tag', { style: { background: c.color, color: '#fff' }, text: c.label }), st.mode === 'ikisi' ? h('span.tag.tag--navy', { text: e.r === 'turkiye' ? 'Türkiye' : 'Dünya' }) : null),
           h('h2.h3', { text: e.t }), h('p', { text: e.x }),
-          s ? h('p.refs', null, h('span.refs__label', { text: 'Kaynak:' }), h('a.refs__item', { href: '#/kaynakca/' + e.s, text: s.a + ' — ' + s.t })) : null,
+          s ? h('p.refs', null, h('span.refs__label', { text: 'Kaynak:' }), h('a.refs__item', { href: '#kaynakca/' + e.s, text: s.a + ' — ' + s.t })) : null,
           h('p.small.muted', { text: (i + 1) + ' / ' + st.list.length })].filter(Boolean));
         const x = 120 + i * 190 - viewport.clientWidth / 2;
         viewport.scrollTo({ left: x, behavior: instant || F.motionOff ? 'auto' : 'smooth' });
