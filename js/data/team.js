@@ -13,11 +13,11 @@ FTT.TEAM = {
   year: '2026',
   school: '', // İsterseniz okul adını yazın
   members: [
-    { name: 'Takım Kaptanı', role: 'Giriş, araştırma yöntemi ve sunum akışı', topic: 'giris', captain: true },
-    { name: '2. Üye', role: 'Dünyada futbolun tarihi', topic: 'dunya' },
-    { name: '3. Üye', role: 'Türkiye’de futbolun tarihi', topic: 'turkiye' },
-    { name: '4. Üye', role: 'Kulüplerin tarihi', topic: 'kulupler' },
-    { name: '5. Üye', role: 'Kupaların tarihi', topic: 'kupalar' },
-    { name: '6. Üye', role: 'Efsaneler ve ekipmanın evrimi', topic: 'efsaneler' }
+    { name: 'Toygar', role: 'Giriş, araştırma yöntemi ve sunum akışı', topic: 'giris', captain: true },
+    { name: 'Işık', role: 'Dünyada futbolun tarihi', topic: 'dunya' },
+    { name: 'Ahmet', role: 'Türkiye’de futbolun tarihi', topic: 'turkiye' },
+    { name: 'Nurten', role: 'Kulüplerin tarihi', topic: 'kulupler' },
+    { name: 'Zeynep', role: 'Kupaların tarihi', topic: 'kupalar' },
+    { name: 'Oğuz', role: 'Efsaneler ve ekipmanın evrimi', topic: 'efsaneler' }
   ]
 };
